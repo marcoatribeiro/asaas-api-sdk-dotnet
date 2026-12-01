@@ -66,4 +66,10 @@ public class WebhookConfigGetResponseDto
     /// </summary>
     [JsonPropertyName("events")]
     public List<string>? Events { get; set; }
+
+    /// <summary>
+    /// Number of penalized requests: deliveries that failed and count towards interrupting the sync queue
+    /// </summary>
+    [JsonPropertyName("penalizedRequestsCount")]
+    public int? PenalizedRequestsCount { get; set; }
 }
