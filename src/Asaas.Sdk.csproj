@@ -6,8 +6,8 @@
 		<Nullable>enable</Nullable>
 		<LangVersion>latest</LangVersion>
 		<PackageId>TorinoInfo.AsaasSdk</PackageId>
-		<PackageVersion>2.0.1</PackageVersion>
-		<Version>2.0.1</Version>
+		<PackageVersion>2.1.0</PackageVersion>
+		<Version>2.1.0</Version>
 		<Authors>Marco Ribeiro</Authors>
 		<Company>Torino Informática</Company>
 		<Description>A .NET 8 SDK for Asaas Payment Gateway API</Description>
@@ -19,6 +19,7 @@
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<NoWarn>CS1591;CS1584</NoWarn>
 		<PackageReleaseNotes>
+			* 2.1.0 - Sandbox charge actions call the routes the Asaas documents, with payment in the singular: SimulatePaymentConfirmationAsync (/v3/sandbox/payment/{id}/confirm), ForceExpireAsync (/overdue) and SimulateChargebackAsync (/chargeback); they used /v3/sandbox/payments and the Asaas did not find them. New SimulateRefundConfirmationAsync (/refund/confirm) and SimulateRefundFailureAsync (/refund/fail). SimulateRefundAsync and SimulatePaymentReceivedAsync are obsolete: their routes do not exist, so they now throw NotSupportedException without calling the Asaas. SimulateChargebackAsync still returns PaymentGetResponseDto, but the Asaas answers with a chargeback object, so only Id is filled.
 			* 2.0.1 - WebhookConfigGetResponseDto exposes penalizedRequestsCount (PenalizedRequestsCount), which the list and get webhook routes return and the SDK used to drop.
 			* 2.0.0 - Major release; recompile and see MIGRATION.md. Monetary amounts and tax rates are decimal instead of double (32 properties in 17 DTOs). Subscription, Installment, PaymentLink, Pix, PixTransaction and RecurringPix take typed requests and return typed responses instead of object/dynamic; Delete methods return the Asaas body. Chargebacks: GetPaymentChargebackAsync, CreateChargebackDisputeAsync (multipart) and the card brand and date filters. Fiscal info certificate, payment document and payment link image uploads send multipart/form-data. Routes now follow the Asaas reference (static Pix QR Codes, /transactions/recurrings, /images, pay QR Code); the old methods are obsolete. Path identifiers are validated and percent-encoded (null, blank, "." and ".." are rejected). ApiException exposes the errors[] items and puts their descriptions in Message. RetryConfig takes effect for GET requests only (never for POST, PUT, DELETE or uploads), Timeout applies per attempt, and BaseService.GetRetryPolicy and the Polly dependency are removed.
 			* 1.5.0 - Fixed three account document endpoints (get, update and delete a file now use /v3/myAccount/documents/files/{id}; UpdateAccountDocumentAsync takes a Stream and sends multipart/form-data; removed AccountDocumentUpdateRequestDto). All service methods now forward their CancellationToken (removed the token-less ExecuteAsync overloads from BaseService). Replaced the remaining EnumMember enums with strings (AccountInfoStatus, InvoiceStatus, FiscalInfoAuthenticationType, AccountInfoCompanyType, AccountInfoPersonType, AccountInfoCityState).

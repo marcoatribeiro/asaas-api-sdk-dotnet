@@ -396,19 +396,31 @@ var anticipation = await sdk.Anticipation.CreateAnticipationAsync(new
 
 ## Sandbox Testing
 
-### Simulate Payment Received
-
-```csharp
-await sdk.SandboxActions.SimulatePaymentReceivedAsync("pay_000000000001");
-```
-
 ### Simulate Payment Confirmation
+
+Confirms the payment of a Pix or boleto charge that is not yet confirmed.
 
 ```csharp
 await sdk.SandboxActions.SimulatePaymentConfirmationAsync("pay_000000000001");
 ```
 
+### Force a Charge Overdue
+
+```csharp
+await sdk.SandboxActions.ForceExpireAsync("pay_000000000001");
+```
+
+### Confirm or Fail a Pending Refund
+
+```csharp
+await sdk.SandboxActions.SimulateRefundConfirmationAsync("pay_000000000001");
+await sdk.SandboxActions.SimulateRefundFailureAsync("pay_000000000001");
+```
+
 ### Simulate Chargeback
+
+Credit card charges only. The Asaas answers with a chargeback object, so only `Id` of the result is filled (with the
+chargeback id); read the chargeback with `sdk.Chargeback.GetPaymentChargebackAsync`.
 
 ```csharp
 await sdk.SandboxActions.SimulateChargebackAsync("pay_000000000001");

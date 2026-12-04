@@ -8,7 +8,7 @@ public class AsaasSdkConfig
     /// <summary>
     /// User agent string for HTTP requests
     /// </summary>
-    public string UserAgent { get; set; } = "asaas-sdk-dotnet/2.0.1";
+    public string UserAgent { get; set; } = "asaas-sdk-dotnet/2.1.0";
 
     /// <summary>
     /// Base URL for API requests

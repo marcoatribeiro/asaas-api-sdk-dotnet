@@ -122,6 +122,11 @@ public sealed class RouteTests
         { "Transfer.CreateInternal", (http, config) => new TransferService(http, config).CreateInternalTransferAsync(new TransferSaveInternalTransferRequestDto { Value = 50m, Account = new TransferSaveInternalTransferAccountDto { WalletId = "w1" } }, Ct), "POST", "/v3/transfers/internal", "", """{"value":50,"account":{"walletId":"w1"}}""" },
         { "Webhook.Create", (http, config) => new WebhookService(http, config).CreateWebhookAsync(new WebhookConfigSaveRequestDto { Url = "https://hook.example", Email = "a@b.c", Events = ["PAYMENT_RECEIVED"] }, Ct), "POST", "/v3/webhooks", "", """{"url":"https://hook.example","email":"a@b.c","events":["PAYMENT_RECEIVED"]}""" },
         { "Subaccount.Create", (http, config) => new SubaccountService(http, config).CreateSubaccountAsync(ValidSubaccount(), Ct), "POST", "/v3/accounts", "", null },
+        { "Sandbox.ConfirmPayment", (http, config) => new SandboxActionsService(http, config).SimulatePaymentConfirmationAsync("pay_1", Ct), "POST", "/v3/sandbox/payment/pay_1/confirm", "", "" },
+        { "Sandbox.ForceOverdue", (http, config) => new SandboxActionsService(http, config).ForceExpireAsync("pay_1", Ct), "POST", "/v3/sandbox/payment/pay_1/overdue", "", "" },
+        { "Sandbox.RefundConfirm", (http, config) => new SandboxActionsService(http, config).SimulateRefundConfirmationAsync("pay_1", Ct), "POST", "/v3/sandbox/payment/pay_1/refund/confirm", "", "" },
+        { "Sandbox.RefundFail", (http, config) => new SandboxActionsService(http, config).SimulateRefundFailureAsync("pay_1", Ct), "POST", "/v3/sandbox/payment/pay_1/refund/fail", "", "" },
+        { "Sandbox.ChargebackStart", (http, config) => new SandboxActionsService(http, config).SimulateChargebackAsync("pay_1", Ct), "POST", "/v3/sandbox/payment/pay_1/chargeback", "", "" },
         { "Sandbox.ReceivePix", (http, config) => new SandboxActionsService(http, config).SimulatePixTransactionReceivedAsync(new { value = 10m }, Ct), "POST", "/v3/sandbox/pix/transactions/receive", "", """{"value":10}""" },
 #pragma warning disable CS0618 // the obsolete route is still shipped, so it is still tested
         { "PixTransaction.Create.Obsolete", (http, config) => new PixTransactionService(http, config).CreateTransactionAsync(new { value = 10m }, Ct), "POST", "/v3/pix/transactions", "", """{"value":10}""" },
