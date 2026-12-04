@@ -127,11 +127,15 @@ var balance = await sdk.Finance.GetBalanceAsync();
 
 ### Sandbox Testing
 ```csharp
-// Simulate payment received
-await sdk.SandboxActions.SimulatePaymentReceivedAsync("pay_000000000001");
-
-// Simulate payment confirmation
+// Confirm the payment of a Pix or boleto charge
 await sdk.SandboxActions.SimulatePaymentConfirmationAsync("pay_000000000001");
+
+// Force a charge overdue
+await sdk.SandboxActions.ForceExpireAsync("pay_000000000001");
+
+// Confirm or fail a pending refund
+await sdk.SandboxActions.SimulateRefundConfirmationAsync("pay_000000000001");
+await sdk.SandboxActions.SimulateRefundFailureAsync("pay_000000000001");
 ```
 
 ## Error Handling
